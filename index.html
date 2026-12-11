@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucky Swagat Gems & Jewellery | Digital Card</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#071F18',
+            emeraldCard: '#0D2E25',
+            ivoryBg: '#FAF7F0',
+            gold: '#D4AF37',
+            goldLight: '#F3E5AB',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #B8860B 100%); }
+    .gold-border { border: 1px solid rgba(212, 175, 55, 0.3); }
+  </style>
+</head>
+<body class="bg-ivoryBg dark:bg-emeraldDeep text-stone-900 dark:text-stone-100 min-h-screen transition-colors duration-300 flex justify-center">
+
+  <main class="w-full max-w-md px-5 py-7 pb-24 relative">
+    <!-- Top Bar: Brand Logo + Theme Toggle -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-2.5">
+        <img id="brand-logo" src="" alt="Logo" class="h-9 w-9 rounded-full object-cover gold-border hidden" />
+        <div id="brand-monogram" class="h-9 w-9 rounded-full gold-gradient text-emeraldDeep font-serif font-bold flex items-center justify-center text-sm shadow">LS</div>
+        <span id="brand-short" class="font-serif text-sm tracking-wider uppercase text-amber-800 dark:text-goldLight font-semibold">Lucky Swagat</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="openQRModal()" aria-label="Share QR" class="p-2 rounded-full bg-white/80 dark:bg-emeraldCard gold-border text-amber-800 dark:text-gold hover:scale-105 transition">
+          <i data-lucide="qr-code" class="w-4 h-4"></i>
+        </button>
+        <button onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2 rounded-full bg-white/80 dark:bg-emeraldCard gold-border text-amber-800 dark:text-gold hover:scale-105 transition">
+          <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Profile Card -->
+    <section class="text-center mb-6">
+      <div class="relative inline-block mb-3">
+        <div class="p-1 rounded-full gold-gradient shadow-lg">
+          <img id="profile-photo" src="" alt="Profile" class="w-24 h-24 rounded-full object-cover bg-emeraldCard hidden" />
+          <div id="profile-fallback" class="w-24 h-24 rounded-full bg-emeraldCard text-gold font-serif text-3xl font-bold flex items-center justify-center">KL</div>
+        </div>
+      </div>
+      <h1 id="full-name" class="font-serif text-2xl font-bold tracking-tight">Loading...</h1>
+      <p id="designation" class="text-xs uppercase tracking-widest text-amber-800 dark:text-gold mt-1 font-semibold"></p>
+      <p id="company-name" class="text-sm text-stone-600 dark:text-stone-300 mt-0.5"></p>
+    </section>
+
+    <!-- Primary CTAs -->
+    <section class="grid grid-cols-2 gap-3 mb-7">
+      <button onclick="downloadVCF()" class="gold-gradient text-emeraldDeep font-semibold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-95 transition text-sm">
+        <i data-lucide="user-plus" class="w-4 h-4"></i>
+        Save Contact
+      </button>
+      <a id="whatsapp-cta" href="#" target="_blank" class="bg-white dark:bg-emeraldCard gold-border text-stone-900 dark:text-goldLight font-semibold py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 active:scale-95 transition text-sm">
+        <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600 dark:text-gold"></i>
+        WhatsApp Us
+      </a>
+    </section>
+
+    <!-- Quick Action Grid -->
+    <section id="quick-section" class="mb-7 hidden">
+      <h2 class="text-[11px] uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400 font-semibold mb-3 px-1">Quick Connect</h2>
+      <div id="quick-links" class="grid grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- Featured Dynamic Links -->
+    <section id="featured-section" class="mb-8 hidden">
+      <h2 class="text-[11px] uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400 font-semibold mb-3 px-1">Explore More</h2>
+      <div id="featured-links" class="space-y-3"></div>
+    </section>
+
+    <!-- Showroom Footer -->
+    <footer class="bg-white/70 dark:bg-emeraldCard/70 gold-border rounded-2xl p-4 text-center text-xs text-stone-600 dark:text-stone-300 space-y-1.5">
+      <p id="showroom-address" class="font-medium text-stone-800 dark:text-stone-100"></p>
+      <p id="showroom-timings" class="text-stone-500 dark:text-stone-400"></p>
+    </footer>
+  </main>
+
+  <!-- QR Share Modal -->
+  <div id="qr-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-5 z-50" onclick="closeQRModal(event)">
+    <div class="bg-ivoryBg dark:bg-emeraldCard gold-border rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl" onclick="event.stopPropagation()">
+      <h3 class="font-serif text-lg font-bold mb-1">Share Digital Card</h3>
+      <p class="text-xs text-stone-500 dark:text-stone-400 mb-4">Scan to open profile on any phone</p>
+      <div id="qrcode" class="bg-white p-3 rounded-2xl inline-block mb-4"></div>
+      <div class="flex gap-2">
+        <button onclick="copyCardLink()" id="copy-btn" class="flex-1 gold-gradient text-emeraldDeep font-semibold py-2.5 rounded-xl text-xs">Copy Link</button>
+        <button onclick="closeQRModal()" class="px-4 py-2.5 rounded-xl gold-border text-xs font-medium">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ====== APNE GOOGLE SHEET CSV URLS ======
+    const LINKS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDMAWBqe3N2jk9LxCkcPPRycrTXSDvMh12X81NEc79TmYQCtEbPDmxUNxf2lh7DUUsAC5wAQJ3Tmyx/pub?gid=0&single=true&output=csv";
+    const PROFILE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDMAWBqe3N2jk9LxCkcPPRycrTXSDvMh12X81NEc79TmYQCtEbPDmxUNxf2lh7DUUsAC5wAQJ3Tmyx/pub?gid=1&single=true&output=csv";
+
+    let profileData = {};
+
+    // Proper CSV parser (handles commas inside quotes)
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { cell += '"'; i++; }
+          else if (ch === '"') inQuotes = false;
+          else cell += ch;
+        } else {
+          if (ch === '"') inQuotes = true;
+          else if (ch === ',') { row.push(cell.trim()); cell = ''; }
+          else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(cell.trim());
+            if (row.some(c => c !== '')) rows.push(row);
+            row = []; cell = '';
+          } else cell += ch;
+        }
+      }
+      if (cell.length || row.length) {
+        row.push(cell.trim());
+        if (row.some(c => c !== '')) rows.push(row);
+      }
+      return rows;
+    }
+
+    const iconMap = {
+      whatsapp: 'message-circle',
+      channel: 'megaphone',
+      instagram: 'instagram',
+      map: 'map-pin',
+      star: 'star',
+      gem: 'gem',
+      bag: 'shopping-bag',
+      phone: 'phone',
+      globe: 'globe',
+      link: 'external-link'
+    };
+
+    async function loadProfile() {
+      try {
+        const res = await fetch(`${PROFILE_CSV_URL}&t=${Date.now()}`);
+        const text = await res.text();
+        const rows = parseCSV(text).slice(1);
+        rows.forEach(([field, value]) => {
+          if (field) profileData[field.trim()] = (value || '').trim();
+        });
+
+        const name = profileData['Full Name'] || 'Kirtan Lodha';
+        const company = profileData['Company Name'] || 'Lucky Swagat Gems & Jewellery';
+        document.title = `${name} | ${company}`;
+        document.getElementById('full-name').textContent = name;
+        document.getElementById('designation').textContent = profileData['Designation'] || 'Owner / Founder';
+        document.getElementById('company-name').textContent = company;
+        document.getElementById('showroom-address').textContent = profileData['Showroom Address'] || 'Gandhinagar, Gujarat';
+        document.getElementById('showroom-timings').textContent = profileData['Showroom Timings'] || '';
+
+        // Initials fallback
+        const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+        document.getElementById('profile-fallback').textContent = initials;
+
+        // Profile Photo
+        const photoUrl = profileData['Profile Photo URL'];
+        if (photoUrl && !photoUrl.includes('YOUR_PHOTO_URL')) {
+          const img = document.getElementById('profile-photo');
+          img.src = photoUrl;
+          img.classList.remove('hidden');
+          document.getElementById('profile-fallback').classList.add('hidden');
+        }
+
+        // Brand Logo
+        const logoUrl = profileData['Brand Logo URL'];
+        if (logoUrl && !logoUrl.includes('YOUR_LOGO_URL')) {
+          const logo = document.getElementById('brand-logo');
+          logo.src = logoUrl;
+          logo.classList.remove('hidden');
+          document.getElementById('brand-monogram').classList.add('hidden');
+        }
+
+        // WhatsApp CTA
+        const waNum = (profileData['WhatsApp Number'] || '').replace(/\D/g, '');
+        const waMsg = encodeURIComponent(profileData['WhatsApp Prefill'] || 'Hi, I connected via your NFC Digital Card!');
+        document.getElementById('whatsapp-cta').href = waNum ? `https://wa.me/${waNum}?text=${waMsg}` : '#';
+      } catch (err) {
+        console.error('Profile CSV load error (check Profile tab gid):', err);
+      }
+    }
+
+    async function loadLinks() {
+      try {
+        const res = await fetch(`${LINKS_CSV_URL}&t=${Date.now()}`);
+        const text = await res.text();
+        const rows = parseCSV(text).slice(1);
+
+        const items = rows
+          .map(([order, title, subtitle, url, icon, section, active]) => ({
+            order: parseInt(order, 10) || 999,
+            title, subtitle, url,
+            icon: (icon || 'link').toLowerCase(),
+            section: (section || 'Featured').toLowerCase(),
+            active: (active || '').toUpperCase() === 'TRUE'
+          }))
+          .filter(item => item.active && item.title && item.url)
+          .sort((a, b) => a.order - b.order);
+
+        const quickContainer = document.getElementById('quick-links');
+        const featuredContainer = document.getElementById('featured-links');
+
+        items.forEach(item => {
+          const lucideName = iconMap[item.icon] || 'external-link';
+          if (item.section.includes('quick')) {
+            document.getElementById('quick-section').classList.remove('hidden');
+            quickContainer.innerHTML += `
+              <a href="${item.url}" target="_blank" class="bg-white dark:bg-emeraldCard gold-border rounded-2xl p-4 flex flex-col items-start gap-2 hover:border-gold active:scale-[0.98] transition shadow-sm">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-emeraldDeep flex items-center justify-center text-amber-800 dark:text-gold">
+                  <i data-lucide="${lucideName}" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="font-semibold text-sm leading-snug">${item.title}</div>
+                  ${item.subtitle ? `<div class="text-[11px] text-stone-500 dark:text-stone-400 line-clamp-1 mt-0.5">${item.subtitle}</div>` : ''}
+                </div>
+              </a>`;
+          } else {
+            document.getElementById('featured-section').classList.remove('hidden');
+            featuredContainer.innerHTML += `
+              <a href="${item.url}" target="_blank" class="bg-white dark:bg-emeraldCard gold-border rounded-2xl p-4 flex items-center justify-between gap-3 hover:border-gold active:scale-[0.99] transition shadow-sm">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-emeraldDeep flex items-center justify-center text-amber-800 dark:text-gold shrink-0">
+                    <i data-lucide="${lucideName}" class="w-4 h-4"></i>
+                  </div>
+                  <div>
+                    <div class="font-semibold text-sm">${item.title}</div>
+                    ${item.subtitle ? `<div class="text-xs text-stone-500 dark:text-stone-400">${item.subtitle}</div>` : ''}
+                  </div>
+                </div>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 shrink-0"></i>
+              </a>`;
+          }
+        });
+        lucide.createIcons();
+      } catch (err) {
+        console.error('Links CSV load error:', err);
+      }
+    }
+
+    function downloadVCF() {
+      const name = profileData['Full Name'] || 'Kirtan Lodha';
+      const org = profileData['Company Name'] || 'Lucky Swagat Gems & Jewellery';
+      const title = profileData['Designation'] || 'Owner';
+      const phone = profileData['Phone Number'] || '';
+      const email = profileData['Email'] || '';
+      const address = profileData['Showroom Address'] || '';
+
+      const vcf = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `FN:${name}`,
+        `ORG:${org}`,
+        `TITLE:${title}`,
+        phone ? `TEL;TYPE=CELL:${phone}` : '',
+        email ? `EMAIL:${email}` : '',
+        address ? `ADR;TYPE=WORK:;;${address};;;;` : '',
+        `URL:${window.location.href}`,
+        'END:VCARD'
+      ].filter(Boolean).join('\n');
+
+      const blob = new Blob([vcf], { type: 'text/vcard' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${name.replace(/\s+/g, '_')}_LSG.vcf`;
+      a.click();
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      icon.setAttribute('data-lucide', html.classList.contains('dark') ? 'sun' : 'moon');
+      lucide.createIcons();
+    }
+
+    let qrGenerated = false;
+    function openQRModal() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (!qrGenerated) {
+        new QRCode(document.getElementById('qrcode'), { text: window.location.href, width: 170, height: 170 });
+        qrGenerated = true;
+      }
+    }
+    function closeQRModal() {
+      const modal = document.getElementById('qr-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function copyCardLink() {
+      navigator.clipboard.writeText(window.location.href);
+      const btn = document.getElementById('copy-btn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => btn.textContent = 'Copy Link', 1800);
+    }
+
+    lucide.createIcons();
+    loadProfile();
+    loadLinks();
+  </script>
+</body>
+</html>
