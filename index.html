@@ -34,10 +34,37 @@
     .gold-border { border: 1px solid rgba(212, 175, 55, 0.3); }
     #crop-canvas { touch-action: none; cursor: grab; }
     #crop-canvas:active { cursor: grabbing; }
+    @keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes pulseSoft {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.04); opacity: 1; }
+}
+.splash-ring { animation: spinSlow 4s linear infinite; }
+.splash-logo { animation: pulseSoft 2s ease-in-out infinite; }
+#splash-screen { transition: opacity 0.6s ease, visibility 0.6s ease; }
+#splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
   </style>
 </head>
 <body class="bg-ivoryBg dark:bg-emeraldDeep text-stone-900 dark:text-stone-100 min-h-screen transition-colors duration-300 flex justify-center">
 
+ <!-- Luxury Logo Splash Screen -->
+<div id="splash-screen" class="fixed inset-0 z-[100] bg-emeraldDeep flex flex-col items-center justify-center px-6 text-center">
+  <div class="relative flex items-center justify-center mb-6">
+    <!-- Rotating Gold Halo Ring -->
+    <div class="splash-ring w-36 h-36 rounded-full border-2 border-transparent border-t-gold border-r-goldLight/60"></div>
+    <!-- Round LSG Logo -->
+    <div class="splash-logo absolute w-28 h-28 rounded-full p-1 gold-gradient shadow-2xl">
+      <img src="./logo.png" onerror="this.style.display='none'; document.getElementById('splash-fallback').style.display='flex';" alt="LSG Logo" class="w-full h-full rounded-full object-cover bg-white" />
+      <div id="splash-fallback" style="display:none;" class="w-full h-full rounded-full bg-emeraldCard text-gold font-serif text-3xl font-bold items-center justify-center">LSG</div>
+    </div>
+  </div>
+  <h2 class="font-serif text-lg tracking-[0.2em] uppercase text-goldLight font-semibold">Lucky Swagat</h2>
+  <p class="text-[11px] tracking-[0.3em] uppercase text-gold/80 mt-1">Gems &amp; Jewellery</p>
+</div>
+  
   <main class="w-full max-w-md px-5 py-7 pb-24 relative">
     <!-- Top Bar: Brand Logo (Hidden 5-Tap Owner Trigger) + Theme Toggle -->
     <header class="flex items-center justify-between gap-2 mb-6">
@@ -300,6 +327,14 @@
             allLinksData = json.links || [];
             renderProfile();
             renderLinks();
+            function hideSplash() {
+  const splash = document.getElementById('splash-screen');
+  if (splash && !splash.classList.contains('fade-out')) {
+    setTimeout(() => splash.classList.add('fade-out'), 350);
+  }
+}
+// Safety fallback: agar internet slow ho toh bhi 4 sec mein card dikha de
+setTimeout(hideSplash, 4000);
             return;
           }
         } catch (err) {
