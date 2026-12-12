@@ -32,19 +32,21 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #B8860B 100%); }
     .gold-border { border: 1px solid rgba(212, 175, 55, 0.3); }
+    #crop-canvas { touch-action: none; cursor: grab; }
+    #crop-canvas:active { cursor: grabbing; }
   </style>
 </head>
 <body class="bg-ivoryBg dark:bg-emeraldDeep text-stone-900 dark:text-stone-100 min-h-screen transition-colors duration-300 flex justify-center">
 
   <main class="w-full max-w-md px-5 py-7 pb-24 relative">
     <!-- Top Bar: Brand Logo (Hidden 5-Tap Owner Trigger) + Theme Toggle -->
-    <header class="flex items-center justify-between mb-6">
-      <div id="secret-owner-trigger" onclick="handleSecretTap()" class="flex items-center gap-2.5 select-none cursor-pointer">
-        <img id="brand-logo" src="" alt="Logo" class="h-9 w-9 rounded-full object-cover gold-border hidden" />
-        <div id="brand-monogram" class="h-9 w-9 rounded-full gold-gradient text-emeraldDeep font-serif font-bold flex items-center justify-center text-sm shadow">LS</div>
-        <span id="brand-short" class="font-serif text-sm tracking-wider uppercase text-amber-800 dark:text-goldLight font-semibold">Lucky Swagat</span>
+    <header class="flex items-center justify-between gap-2 mb-6">
+      <div id="secret-owner-trigger" onclick="handleSecretTap()" class="flex items-center gap-2.5 select-none cursor-pointer min-w-0">
+        <img id="brand-logo" src="" alt="Logo" class="h-9 w-9 rounded-full object-cover gold-border hidden shrink-0" />
+        <div id="brand-monogram" class="h-9 w-9 rounded-full gold-gradient text-emeraldDeep font-serif font-bold flex items-center justify-center text-sm shadow shrink-0">LS</div>
+        <span id="brand-short" class="font-serif text-xs sm:text-sm tracking-wide uppercase text-amber-800 dark:text-goldLight font-semibold leading-tight">Lucky Swagat Gems & Jewellery</span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-1.5 shrink-0">
         <button onclick="openQRModal()" aria-label="Share QR" class="p-2 rounded-full bg-white/80 dark:bg-emeraldCard gold-border text-amber-800 dark:text-gold hover:scale-105 transition">
           <i data-lucide="qr-code" class="w-4 h-4"></i>
         </button>
@@ -67,15 +69,15 @@
       <p id="company-name" class="text-sm text-stone-600 dark:text-stone-300 mt-0.5"></p>
     </section>
 
-    <!-- Primary CTAs -->
-    <section class="grid grid-cols-2 gap-3 mb-7">
-      <button onclick="downloadVCF()" class="gold-gradient text-emeraldDeep font-semibold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-95 transition text-sm">
+    <!-- Primary CTAs (Stacked for clean executive look) -->
+    <section class="space-y-3 mb-7">
+      <button onclick="downloadVCF()" class="w-full gold-gradient text-emeraldDeep font-semibold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition text-sm">
         <i data-lucide="user-plus" class="w-4 h-4"></i>
         Save Contact
       </button>
-      <a id="whatsapp-cta" href="#" target="_blank" class="bg-white dark:bg-emeraldCard gold-border text-stone-900 dark:text-goldLight font-semibold py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2 active:scale-95 transition text-sm">
-        <svg class="w-4 h-4 text-[#25D366]" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.984S17.547 2 12.031 2zm5.828 14.109c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5-4.375-5.156-4.578-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.062-2.516c.281-.297.609-.375.812-.375.203 0 .406.016.594.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.312.391-.453.516-.156.156-.312.328-.141.625.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.812 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/></svg>
-        WhatsApp Us
+      <a id="whatsapp-cta" href="#" target="_blank" class="w-full bg-white dark:bg-emeraldCard gold-border text-stone-900 dark:text-goldLight font-semibold py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2.5 active:scale-[0.98] transition text-sm">
+        <svg class="w-4 h-4 text-[#25D366] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.984S17.547 2 12.031 2zm5.828 14.109c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5-4.375-5.156-4.578-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.062-2.516c.281-.297.609-.375.812-.375.203 0 .406.016.594.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.312.391-.453.516-.156.156-.312.328-.141.625.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.812 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/></svg>
+        <span id="whatsapp-cta-label">Connect with me on WhatsApp</span>
       </a>
     </section>
 
@@ -170,11 +172,44 @@
     </div>
   </div>
 
+  <!-- Interactive Circular Image Cropper Modal -->
+  <div id="crop-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]">
+    <div class="bg-ivoryBg dark:bg-emeraldCard gold-border rounded-3xl p-5 max-w-xs w-full shadow-2xl text-center">
+      <h3 id="crop-title" class="font-serif text-base font-bold mb-0.5">Adjust Image</h3>
+      <p class="text-[11px] text-stone-500 dark:text-stone-400 mb-4">Drag photo to reposition &amp; use slider to zoom</p>
+
+      <div class="relative inline-block rounded-full p-1 gold-gradient shadow-lg mb-4">
+        <canvas id="crop-canvas" width="220" height="220" class="rounded-full bg-emeraldDeep block"></canvas>
+      </div>
+
+      <div class="space-y-3 mb-4 text-left">
+        <div>
+          <div class="flex justify-between text-[11px] text-stone-500 dark:text-stone-400 mb-1">
+            <span>Zoom</span>
+            <span id="crop-zoom-val">100%</span>
+          </div>
+          <input id="crop-zoom" type="range" min="1" max="3" step="0.02" value="1" oninput="onCropZoomChange(this.value)" class="w-full accent-amber-600" />
+        </div>
+        <div class="flex justify-between items-center text-[11px]">
+          <button type="button" onclick="resetCropTransform()" class="underline text-amber-800 dark:text-gold">Reset Position</button>
+          <span class="text-stone-400">Auto-optimized for Sheet</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="applyCropImage()" class="flex-1 gold-gradient text-emeraldDeep font-bold py-2.5 rounded-xl text-xs">Apply Crop</button>
+        <button type="button" onclick="closeCropModal()" class="px-4 py-2.5 rounded-xl gold-border text-xs font-medium">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <input id="hidden-image-picker" type="file" accept="image/*" class="hidden" onchange="onImageFilePicked(event)" />
+
   <script>
     // ====== 1. APNA APPS SCRIPT WEB APP URL YAHAN PASTE KAREIN ======
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5qR-b-HQDMaXa7FSiVbKds3kiXlqkInMiHTGD3IGgJkhzXa1qYf_v5uNtpuPu7DsO/exec";
 
-    // Fallback CSV URLs (agar Apps Script URL set na ho)
+    // Fallback CSV URLs
     const LINKS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDMAWBqe3N2jk9LxCkcPPRycrTXSDvMh12X81NEc79TmYQCtEbPDmxUNxf2lh7DUUsAC5wAQJ3Tmyx/pub?gid=0&single=true&output=csv";
     const PROFILE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDMAWBqe3N2jk9LxCkcPPRycrTXSDvMh12X81NEc79TmYQCtEbPDmxUNxf2lh7DUUsAC5wAQJ3Tmyx/pub?gid=1&single=true&output=csv";
 
@@ -182,7 +217,10 @@
     let allLinksData = [];
     let ownerCreds = { email: '', password: '' };
 
-    // Brand SVGs (WhatsApp & Instagram) + Lucide fallback
+    function safeIcons() {
+      if (window.lucide) lucide.createIcons();
+    }
+
     function getIconHTML(iconKey) {
       const key = (iconKey || 'link').toLowerCase();
       if (key === 'whatsapp') {
@@ -246,7 +284,6 @@
           console.warn('Apps Script fetch failed, falling back to CSV:', err);
         }
       }
-      // Fallback to CSV
       try {
         const [pRes, lRes] = await Promise.all([
           fetch(`${PROFILE_CSV_URL}&t=${Date.now()}`),
@@ -271,22 +308,31 @@
       }
     }
 
+    function isValidImg(url) {
+      return url && !url.includes('YOUR_PHOTO_URL') && !url.includes('YOUR_LOGO_URL');
+    }
+
     function renderProfile() {
       const name = profileData['Full Name'] || 'Kirtan Lodha';
       const company = profileData['Company Name'] || 'Lucky Swagat Gems & Jewellery';
+      const headerBrand = profileData['Header Brand Text'] || company;
+      const waLabel = profileData['WhatsApp Button Text'] || 'Connect with me on WhatsApp';
+
       document.title = `${name} | ${company}`;
+      document.getElementById('brand-short').textContent = headerBrand;
       document.getElementById('full-name').textContent = name;
       document.getElementById('designation').textContent = profileData['Designation'] || 'Owner / Founder';
       document.getElementById('company-name').textContent = company;
       document.getElementById('showroom-address').textContent = profileData['Showroom Address'] || 'Gandhinagar, Gujarat';
       document.getElementById('showroom-timings').textContent = profileData['Showroom Timings'] || '';
+      document.getElementById('whatsapp-cta-label').textContent = waLabel;
 
       const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
       document.getElementById('profile-fallback').textContent = initials;
 
       const photoUrl = profileData['Profile Photo URL'];
       const img = document.getElementById('profile-photo');
-      if (photoUrl && !photoUrl.includes('YOUR_PHOTO_URL')) {
+      if (isValidImg(photoUrl)) {
         img.src = photoUrl;
         img.classList.remove('hidden');
         document.getElementById('profile-fallback').classList.add('hidden');
@@ -297,7 +343,7 @@
 
       const logoUrl = profileData['Brand Logo URL'];
       const logo = document.getElementById('brand-logo');
-      if (logoUrl && !logoUrl.includes('YOUR_LOGO_URL')) {
+      if (isValidImg(logoUrl)) {
         logo.src = logoUrl;
         logo.classList.remove('hidden');
         document.getElementById('brand-monogram').classList.add('hidden');
@@ -354,12 +400,11 @@
             </a>`;
         }
       });
-      lucide.createIcons();
+      safeIcons();
     }
 
     // ====== SECRET 5-TAP OWNER TRIGGER ======
-    let tapCount = 0;
-    let tapTimer = null;
+    let tapCount = 0, tapTimer = null;
     function handleSecretTap() {
       tapCount++;
       clearTimeout(tapTimer);
@@ -436,7 +481,7 @@
       switchAdminTab('links');
       document.getElementById('admin-modal').classList.remove('hidden');
       document.getElementById('admin-modal').classList.add('flex');
-      lucide.createIcons();
+      safeIcons();
     }
 
     function closeAdminModal() {
@@ -496,18 +541,13 @@
           </div>
         </div>
       `).join('');
-      lucide.createIcons();
+      safeIcons();
     }
 
     function addNewLinkRow() {
       editableLinks.push({
         order: editableLinks.length + 1,
-        title: '',
-        subtitle: '',
-        url: 'https://',
-        icon: 'link',
-        section: 'Featured',
-        active: true
+        title: '', subtitle: '', url: 'https://', icon: 'link', section: 'Featured', active: true
       });
       renderAdminLinks();
       const body = document.getElementById('admin-links-view').parentElement;
@@ -519,15 +559,182 @@
       renderAdminLinks();
     }
 
+    function buildImageUploaderCard(fieldKey, label) {
+      const val = editableProfile[fieldKey] || '';
+      const hasImg = isValidImg(val);
+      return `
+        <div class="bg-white dark:bg-emeraldCard gold-border rounded-2xl p-3.5">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              ${hasImg
+                ? `<img src="${escapeHtml(val)}" class="w-12 h-12 rounded-full object-cover gold-border shrink-0" />`
+                : `<div class="w-12 h-12 rounded-full bg-ivoryBg dark:bg-emeraldDeep gold-border flex items-center justify-center text-amber-800 dark:text-gold shrink-0"><i data-lucide="image" class="w-5 h-5"></i></div>`
+              }
+              <div class="min-w-0">
+                <div class="text-xs font-semibold">${label}</div>
+                <div class="text-[11px] text-stone-500 dark:text-stone-400 truncate">${hasImg ? 'Custom image set' : 'Using default initials'}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="triggerImageUpload('${fieldKey}')" class="gold-gradient text-emeraldDeep font-semibold px-3 py-2 rounded-xl text-[11px]">Upload &amp; Crop</button>
+              ${hasImg ? `<button type="button" onclick="removeProfileImage('${fieldKey}')" class="p-2 rounded-xl gold-border text-red-500" title="Remove"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function renderAdminProfile() {
       const wrap = document.getElementById('admin-profile-view');
-      const keys = Object.keys(editableProfile);
-      wrap.innerHTML = keys.map(key => `
+      const imageFields = ['Profile Photo URL', 'Brand Logo URL'];
+
+      let html = buildImageUploaderCard('Profile Photo URL', 'Profile Photo');
+      html += buildImageUploaderCard('Brand Logo URL', 'Brand Logo');
+
+      const keys = Object.keys(editableProfile).filter(k => !imageFields.includes(k));
+      html += keys.map(key => `
         <div>
           <label class="text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400 font-semibold">${escapeHtml(key)}</label>
           <input type="text" value="${escapeHtml(editableProfile[key])}" oninput="editableProfile['${key.replace(/'/g, "\\'")}'] = this.value" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-white dark:bg-emeraldCard gold-border text-xs" />
         </div>
       `).join('');
+
+      wrap.innerHTML = html;
+      safeIcons();
+    }
+
+    function removeProfileImage(fieldKey) {
+      editableProfile[fieldKey] = '';
+      renderAdminProfile();
+    }
+
+    // ====== INTERACTIVE CIRCULAR IMAGE CROPPER ======
+    let cropTargetField = '';
+    let cropImg = null;
+    let cropZoom = 1, cropOffsetX = 0, cropOffsetY = 0;
+    let isDraggingCrop = false, dragStartX = 0, dragStartY = 0;
+    const PREVIEW_SIZE = 220;
+
+    function triggerImageUpload(fieldKey) {
+      cropTargetField = fieldKey;
+      const picker = document.getElementById('hidden-image-picker');
+      picker.value = '';
+      picker.click();
+    }
+
+    function onImageFilePicked(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          cropImg = img;
+          resetCropTransform();
+          document.getElementById('crop-title').textContent = cropTargetField === 'Brand Logo URL' ? 'Adjust Brand Logo' : 'Adjust Profile Photo';
+          document.getElementById('crop-modal').classList.remove('hidden');
+          document.getElementById('crop-modal').classList.add('flex');
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCropTransform() {
+      cropZoom = 1;
+      cropOffsetX = 0;
+      cropOffsetY = 0;
+      document.getElementById('crop-zoom').value = '1';
+      document.getElementById('crop-zoom-val').textContent = '100%';
+      drawCropPreview();
+    }
+
+    function onCropZoomChange(val) {
+      cropZoom = parseFloat(val) || 1;
+      document.getElementById('crop-zoom-val').textContent = `${Math.round(cropZoom * 100)}%`;
+      drawCropPreview();
+    }
+
+    function drawCropPreview() {
+      if (!cropImg) return;
+      const canvas = document.getElementById('crop-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, PREVIEW_SIZE, PREVIEW_SIZE);
+      ctx.fillStyle = '#0D2E25';
+      ctx.fillRect(0, 0, PREVIEW_SIZE, PREVIEW_SIZE);
+
+      const baseScale = Math.max(PREVIEW_SIZE / cropImg.naturalWidth, PREVIEW_SIZE / cropImg.naturalHeight);
+      const drawW = cropImg.naturalWidth * baseScale * cropZoom;
+      const drawH = cropImg.naturalHeight * baseScale * cropZoom;
+      const dx = (PREVIEW_SIZE - drawW) / 2 + cropOffsetX;
+      const dy = (PREVIEW_SIZE - drawH) / 2 + cropOffsetY;
+      ctx.drawImage(cropImg, dx, dy, drawW, drawH);
+    }
+
+    function getPointerPos(e) {
+      if (e.touches && e.touches.length) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      return { x: e.clientX, y: e.clientY };
+    }
+
+    const cropCanvas = document.getElementById('crop-canvas');
+    function startCropDrag(e) {
+      if (!cropImg) return;
+      e.preventDefault();
+      isDraggingCrop = true;
+      const p = getPointerPos(e);
+      dragStartX = p.x - cropOffsetX;
+      dragStartY = p.y - cropOffsetY;
+    }
+    function moveCropDrag(e) {
+      if (!isDraggingCrop) return;
+      e.preventDefault();
+      const p = getPointerPos(e);
+      cropOffsetX = p.x - dragStartX;
+      cropOffsetY = p.y - dragStartY;
+      drawCropPreview();
+    }
+    function endCropDrag() { isDraggingCrop = false; }
+
+    cropCanvas.addEventListener('mousedown', startCropDrag);
+    window.addEventListener('mousemove', moveCropDrag);
+    window.addEventListener('mouseup', endCropDrag);
+    cropCanvas.addEventListener('touchstart', startCropDrag, { passive: false });
+    cropCanvas.addEventListener('touchmove', moveCropDrag, { passive: false });
+    cropCanvas.addEventListener('touchend', endCropDrag);
+
+    function applyCropImage() {
+      if (!cropImg) return;
+      const isLogo = cropTargetField === 'Brand Logo URL';
+      const outSize = isLogo ? 160 : 280;
+      const out = document.createElement('canvas');
+      out.width = outSize;
+      out.height = outSize;
+      const ctx = out.getContext('2d');
+      ctx.fillStyle = '#0D2E25';
+      ctx.fillRect(0, 0, outSize, outSize);
+
+      const baseScale = Math.max(PREVIEW_SIZE / cropImg.naturalWidth, PREVIEW_SIZE / cropImg.naturalHeight);
+      const drawW = cropImg.naturalWidth * baseScale * cropZoom;
+      const drawH = cropImg.naturalHeight * baseScale * cropZoom;
+      const dx = (PREVIEW_SIZE - drawW) / 2 + cropOffsetX;
+      const dy = (PREVIEW_SIZE - drawH) / 2 + cropOffsetY;
+      const ratio = outSize / PREVIEW_SIZE;
+
+      ctx.drawImage(cropImg, dx * ratio, dy * ratio, drawW * ratio, drawH * ratio);
+
+      // Keep safely under Google Sheets 50,000 char cell limit
+      let dataUrl = out.toDataURL('image/jpeg', 0.82);
+      if (dataUrl.length > 42000) dataUrl = out.toDataURL('image/jpeg', 0.65);
+      if (dataUrl.length > 42000) dataUrl = out.toDataURL('image/jpeg', 0.50);
+
+      editableProfile[cropTargetField] = dataUrl;
+      closeCropModal();
+      renderAdminProfile();
+    }
+
+    function closeCropModal() {
+      document.getElementById('crop-modal').classList.add('hidden');
+      document.getElementById('crop-modal').classList.remove('flex');
     }
 
     async function saveAllChanges() {
@@ -599,7 +806,7 @@
       html.classList.toggle('dark');
       const icon = document.getElementById('theme-icon');
       icon.setAttribute('data-lucide', html.classList.contains('dark') ? 'sun' : 'moon');
-      lucide.createIcons();
+      safeIcons();
     }
 
     let qrGenerated = false;
@@ -624,7 +831,7 @@
       setTimeout(() => btn.textContent = 'Copy Link', 1800);
     }
 
-    lucide.createIcons();
+    safeIcons();
     loadAllData();
   </script>
 </body>
