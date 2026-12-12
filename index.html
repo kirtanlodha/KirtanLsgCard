@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lucky Swagat Gems & Jewellery | Digital Card</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script>
@@ -18,11 +18,14 @@
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
-            emeraldDeep: '#071F18',
-            emeraldCard: '#0D2E25',
-            ivoryBg: '#FAF7F0',
-            gold: '#D4AF37',
+            ivoryBg: '#FAF6F0',
+            ivoryCard: '#FFFDF9',
+            ruby: '#7A1C24',
+            rubyDark: '#1A0A0D',
+            rubyCard: '#261014',
+            gold: '#C8A25A',
             goldLight: '#F3E5AB',
+            charcoal: '#231F20',
           }
         }
       }
@@ -30,100 +33,122 @@
   </script>
   <style>
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #B8860B 100%); }
-    .gold-border { border: 1px solid rgba(212, 175, 55, 0.3); }
+    .gold-gradient { background: linear-gradient(135deg, #C8A25A 0%, #E7CE93 50%, #A88038 100%); }
+    .ruby-gradient { background: linear-gradient(135deg, #7A1C24 0%, #9E2A34 55%, #5E1219 100%); }
+    .gold-border { border: 1px solid rgba(200, 162, 90, 0.35); }
     #crop-canvas { touch-action: none; cursor: grab; }
     #crop-canvas:active { cursor: grabbing; }
+
     @keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes pulseSoft {
-  0%, 100% { transform: scale(1); opacity: 0.95; }
-  50% { transform: scale(1.04); opacity: 1; }
-}
-.splash-ring { animation: spinSlow 4s linear infinite; }
-.splash-logo { animation: pulseSoft 2s ease-in-out infinite; }
-#splash-screen { transition: opacity 0.6s ease, visibility 0.6s ease; }
-#splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); opacity: 0.96; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .splash-ring { animation: spinSlow 3.8s linear infinite; }
+    .splash-logo { animation: pulseSoft 2s ease-in-out infinite; }
+    #splash-screen { transition: opacity 0.6s ease, visibility 0.6s ease; }
+    #splash-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
   </style>
 </head>
-<body class="bg-ivoryBg dark:bg-emeraldDeep text-stone-900 dark:text-stone-100 min-h-screen transition-colors duration-300 flex justify-center">
+<body class="bg-ivoryBg dark:bg-rubyDark text-charcoal dark:text-ivoryBg min-h-screen transition-colors duration-300 flex justify-center">
 
- <!-- Luxury Logo Splash Screen -->
-<div id="splash-screen" class="fixed inset-0 z-[100] bg-emeraldDeep flex flex-col items-center justify-center px-6 text-center">
-  <div class="relative flex items-center justify-center mb-6">
-    <!-- Rotating Gold Halo Ring -->
-    <div class="splash-ring w-36 h-36 rounded-full border-2 border-transparent border-t-gold border-r-goldLight/60"></div>
-    <!-- Round LSG Logo -->
-    <div class="splash-logo absolute w-28 h-28 rounded-full p-1 gold-gradient shadow-2xl">
-      <img src="./logo.png" onerror="this.style.display='none'; document.getElementById('splash-fallback').style.display='flex';" alt="LSG Logo" class="w-full h-full rounded-full object-cover bg-white" />
-      <div id="splash-fallback" style="display:none;" class="w-full h-full rounded-full bg-emeraldCard text-gold font-serif text-3xl font-bold items-center justify-center">LSG</div>
+  <!-- Luxury LSG Logo Splash Screen -->
+  <div id="splash-screen" class="fixed inset-0 z-[100] bg-ivoryBg dark:bg-rubyDark flex flex-col items-center justify-center px-6 text-center">
+    <div class="relative flex items-center justify-center mb-6">
+      <div class="splash-ring w-36 h-36 rounded-full border-2 border-transparent border-t-ruby dark:border-t-gold border-r-gold/70"></div>
+      <div class="splash-logo absolute w-28 h-28 rounded-full p-1 gold-gradient shadow-2xl">
+        <img src="./logo.png" onerror="this.style.display='none'; document.getElementById('splash-fallback').style.display='flex';" alt="LSG Logo" class="w-full h-full rounded-full object-cover bg-white" />
+        <div id="splash-fallback" style="display:none;" class="w-full h-full rounded-full bg-ruby text-goldLight font-serif text-3xl font-bold items-center justify-center">LSG</div>
+      </div>
     </div>
+    <h2 class="font-serif text-xl tracking-[0.2em] uppercase text-ruby dark:text-goldLight font-bold">Lucky Swagat</h2>
+    <p class="text-[11px] tracking-[0.3em] uppercase text-charcoal/70 dark:text-gold/80 mt-1">Gems &amp; Jewellery</p>
+    <p class="font-serif italic text-xs text-gold mt-3">Where Simplicity Meets Sophistication</p>
   </div>
-  <h2 class="font-serif text-lg tracking-[0.2em] uppercase text-goldLight font-semibold">Lucky Swagat</h2>
-  <p class="text-[11px] tracking-[0.3em] uppercase text-gold/80 mt-1">Gems &amp; Jewellery</p>
-</div>
-  
-  <main class="w-full max-w-md px-5 py-7 pb-24 relative">
-    <!-- Top Bar: Brand Logo (Hidden 5-Tap Owner Trigger) + Theme Toggle -->
+
+  <main class="w-full max-w-md px-5 py-7 pb-16 relative">
+    <!-- Top Bar: Brand Logo (Hidden 5-Tap Owner Trigger) + QR & Theme -->
     <header class="flex items-center justify-between gap-2 mb-6">
       <div id="secret-owner-trigger" onclick="handleSecretTap()" class="flex items-center gap-2.5 select-none cursor-pointer min-w-0">
-        <img id="brand-logo" src="" alt="Logo" class="h-11 w-11 rounded-full object-cover gold-border hidden shrink-0 bg-white/10" />
-        <div id="brand-monogram" class="h-11 w-11 rounded-full gold-gradient text-emeraldDeep font-serif font-bold flex items-center justify-center text-sm shadow shrink-0">LS</div>
-        <span id="brand-short" class="font-serif text-xs sm:text-sm tracking-wide uppercase text-amber-800 dark:text-goldLight font-semibold leading-tight">Lucky Swagat Gems & Jewellery</span>
+        <img id="brand-logo" src="./logo.png" onerror="this.classList.add('hidden'); document.getElementById('brand-monogram').classList.remove('hidden');" alt="LSG Logo" class="h-11 w-11 rounded-full object-cover gold-border shrink-0 bg-white shadow-sm" />
+        <div id="brand-monogram" class="h-11 w-11 rounded-full ruby-gradient text-goldLight font-serif font-bold flex items-center justify-center text-sm shadow shrink-0 hidden">LSG</div>
+        <span id="brand-short" class="font-serif text-xs sm:text-sm tracking-wide uppercase text-ruby dark:text-goldLight font-bold leading-tight">Lucky Swagat Gems &amp; Jewellery</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openQRModal()" aria-label="Share QR" class="p-2 rounded-full bg-white/80 dark:bg-emeraldCard gold-border text-amber-800 dark:text-gold hover:scale-105 transition">
+        <button onclick="openQRModal()" aria-label="Share QR" class="p-2 rounded-full bg-ivoryCard dark:bg-rubyCard gold-border text-ruby dark:text-gold hover:scale-105 transition shadow-sm">
           <i data-lucide="qr-code" class="w-4 h-4"></i>
         </button>
-        <button onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2 rounded-full bg-white/80 dark:bg-emeraldCard gold-border text-amber-800 dark:text-gold hover:scale-105 transition">
-          <i id="theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+        <button onclick="toggleTheme()" aria-label="Toggle Theme" class="p-2 rounded-full bg-ivoryCard dark:bg-rubyCard gold-border text-ruby dark:text-gold hover:scale-105 transition shadow-sm">
+          <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
         </button>
       </div>
     </header>
 
-    <!-- Hero Profile Card (Bigger Image + Click to Open Lightbox) -->
+    <!-- Hero Profile Card -->
     <section class="text-center mb-6">
       <div class="relative inline-block mb-3.5">
         <div class="p-1.5 rounded-full gold-gradient shadow-xl">
-          <img id="profile-photo" src="" alt="Profile" onclick="openImagePreview(this.src, document.getElementById('full-name').textContent)" class="w-36 h-36 rounded-full object-cover bg-emeraldCard hidden cursor-pointer hover:opacity-95 transition" />
-          <div id="profile-fallback" class="w-36 h-36 rounded-full bg-emeraldCard text-gold font-serif text-4xl font-bold flex items-center justify-center">KL</div>
+          <img id="profile-photo" src="" alt="Profile" onclick="openImagePreview(this.src, document.getElementById('full-name').textContent)" class="w-36 h-36 rounded-full object-cover bg-ivoryCard dark:bg-rubyCard hidden cursor-pointer hover:opacity-95 transition" />
+          <div id="profile-fallback" class="w-36 h-36 rounded-full ruby-gradient text-goldLight font-serif text-4xl font-bold flex items-center justify-center">KL</div>
         </div>
       </div>
-      <h1 id="full-name" class="font-serif text-2xl font-bold tracking-tight">Loading...</h1>
-      <p id="designation" class="text-xs uppercase tracking-widest text-amber-800 dark:text-gold mt-1 font-semibold"></p>
-      <p id="company-name" class="text-sm text-stone-600 dark:text-stone-300 mt-0.5"></p>
+      <h1 id="full-name" class="font-serif text-2xl font-bold tracking-tight text-ruby dark:text-ivoryBg">Kirtan Lodha</h1>
+      <p id="designation" class="text-xs uppercase tracking-[0.2em] text-gold mt-1 font-semibold">Owner / Founder</p>
+      <p id="company-name" class="text-sm text-charcoal/80 dark:text-stone-300 mt-0.5">Lucky Swagat Gems &amp; Jewellery</p>
+      <p class="font-serif italic text-[11px] text-gold/90 mt-1">Where Simplicity Meets Sophistication</p>
     </section>
 
     <!-- Primary CTAs -->
     <section class="space-y-3 mb-7">
-      <button onclick="downloadVCF()" class="w-full gold-gradient text-emeraldDeep font-semibold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition text-sm">
-        <i data-lucide="user-plus" class="w-4 h-4"></i>
+      <button onclick="downloadVCF()" class="w-full ruby-gradient text-ivoryBg font-semibold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition text-sm border border-gold/40">
+        <i data-lucide="user-plus" class="w-4 h-4 text-goldLight"></i>
         Save Contact
       </button>
-      <a id="whatsapp-cta" href="#" target="_blank" class="w-full bg-white dark:bg-emeraldCard gold-border text-stone-900 dark:text-goldLight font-semibold py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2.5 active:scale-[0.98] transition text-sm">
+      <a id="whatsapp-cta" href="#" target="_blank" class="w-full bg-ivoryCard dark:bg-rubyCard gold-border text-charcoal dark:text-goldLight font-semibold py-3.5 px-4 rounded-2xl shadow-sm flex items-center justify-center gap-2.5 active:scale-[0.98] transition text-sm hover:border-ruby dark:hover:border-gold">
         <svg class="w-4 h-4 text-[#25D366] shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.984S17.547 2 12.031 2zm5.828 14.109c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.031-1.312-5-4.375-5.156-4.578-.141-.203-1.234-1.641-1.234-3.125s.781-2.219 1.062-2.516c.281-.297.609-.375.812-.375.203 0 .406.016.594.016.188 0 .453-.078.703.531.266.625.891 2.172.969 2.328.078.156.125.344.031.547-.094.203-.141.328-.297.5-.156.172-.312.391-.453.516-.156.156-.312.328-.141.625.172.297.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.422 1.5.297.141.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.812 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z"/></svg>
         <span id="whatsapp-cta-label">Connect with me on WhatsApp</span>
       </a>
     </section>
 
-    <!-- Quick Action Grid -->
+    <!-- Quick Connect Grid -->
     <section id="quick-section" class="mb-7 hidden">
-      <h2 class="text-[11px] uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400 font-semibold mb-3 px-1">Quick Connect</h2>
+      <h2 class="text-[11px] uppercase tracking-[0.2em] text-ruby/80 dark:text-gold font-semibold mb-3 px-1">Quick Connect</h2>
       <div id="quick-links" class="grid grid-cols-2 gap-3"></div>
     </section>
 
     <!-- Featured Dynamic Links -->
-    <section id="featured-section" class="mb-8 hidden">
-      <h2 class="text-[11px] uppercase tracking-[0.2em] text-stone-500 dark:text-stone-400 font-semibold mb-3 px-1">Explore More</h2>
+    <section id="featured-section" class="mb-7 hidden">
+      <h2 class="text-[11px] uppercase tracking-[0.2em] text-ruby/80 dark:text-gold font-semibold mb-3 px-1">Explore More</h2>
       <div id="featured-links" class="space-y-3"></div>
     </section>
 
-    <!-- Showroom Footer -->
-    <footer class="bg-white/70 dark:bg-emeraldCard/70 gold-border rounded-2xl p-4 text-center text-xs text-stone-600 dark:text-stone-300 space-y-1.5">
-      <p id="showroom-address" class="font-medium text-stone-800 dark:text-stone-100"></p>
-      <p id="showroom-timings" class="text-stone-500 dark:text-stone-400"></p>
+    <!-- Showroom Address Section (Synced from Address Tab + Fallback) -->
+    <section id="address-section" class="mb-6">
+      <h2 class="text-[11px] uppercase tracking-[0.2em] text-ruby/80 dark:text-gold font-semibold mb-3 px-1">Showroom Address</h2>
+      <div id="address-list" class="space-y-3">
+        <div class="bg-ivoryCard dark:bg-rubyCard gold-border rounded-2xl p-4 space-y-2.5 shadow-sm">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-ruby/10 dark:bg-rubyDark flex items-center justify-center text-ruby dark:text-gold shrink-0 mt-0.5">
+              <i data-lucide="map-pin" class="w-4 h-4"></i>
+            </div>
+            <div class="text-left">
+              <div class="text-xs uppercase tracking-wider font-semibold text-ruby dark:text-gold">Main Showroom</div>
+              <p id="showroom-address" class="text-xs text-charcoal/85 dark:text-stone-200 mt-1 leading-relaxed">Shop No- C/02, The Landmark, Kudasan, Gandhinagar - 382421</p>
+              <p id="showroom-timings" class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">10:00 AM - 7:30 PM</p>
+            </div>
+          </div>
+          <a id="fallback-maps-btn" href="https://maps.google.com/?q=Lucky+Swagat+Gems+and+Jewellery+Kudasan+Gandhinagar" target="_blank" class="w-full py-2.5 px-3 rounded-xl gold-border text-xs font-semibold text-ruby dark:text-goldLight flex items-center justify-center gap-1.5 hover:border-ruby dark:hover:border-gold transition">
+            <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Get Directions
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-[11px] text-stone-500 dark:text-stone-400 pt-2">
+      &copy; <span id="year-now"></span> Lucky Swagat Gems &amp; Jewellery LLP
     </footer>
   </main>
 
@@ -134,20 +159,20 @@
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
       <div class="p-1.5 rounded-3xl gold-gradient inline-block shadow-2xl">
-        <img id="preview-img-el" src="" alt="Preview" class="w-72 h-72 sm:w-80 sm:h-80 rounded-[20px] object-cover bg-emeraldCard block" />
+        <img id="preview-img-el" src="" alt="Preview" class="w-72 h-72 sm:w-80 sm:h-80 rounded-[20px] object-cover bg-ivoryCard dark:bg-rubyCard block" />
       </div>
-      <p id="preview-caption" class="text-white/90 font-serif text-base mt-3 tracking-wide"></p>
+      <p id="preview-caption" class="text-white/95 font-serif text-base mt-3 tracking-wide"></p>
     </div>
   </div>
 
   <!-- QR Share Modal -->
   <div id="qr-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-5 z-50" onclick="closeQRModal()">
-    <div class="bg-ivoryBg dark:bg-emeraldCard gold-border rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl" onclick="event.stopPropagation()">
-      <h3 class="font-serif text-lg font-bold mb-1">Share Digital Card</h3>
+    <div class="bg-ivoryBg dark:bg-rubyCard gold-border rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl" onclick="event.stopPropagation()">
+      <h3 class="font-serif text-lg font-bold text-ruby dark:text-goldLight mb-1">Share Digital Card</h3>
       <p class="text-xs text-stone-500 dark:text-stone-400 mb-4">Scan to open profile on any phone</p>
-      <div id="qrcode" class="bg-white p-3 rounded-2xl inline-block mb-4"></div>
+      <div id="qrcode" class="bg-white p-3 rounded-2xl inline-block mb-4 shadow-sm"></div>
       <div class="flex gap-2">
-        <button onclick="copyCardLink()" id="copy-btn" class="flex-1 gold-gradient text-emeraldDeep font-semibold py-2.5 rounded-xl text-xs">Copy Link</button>
+        <button onclick="copyCardLink()" id="copy-btn" class="flex-1 ruby-gradient text-ivoryBg font-semibold py-2.5 rounded-xl text-xs">Copy Link</button>
         <button onclick="closeQRModal()" class="px-4 py-2.5 rounded-xl gold-border text-xs font-medium">Close</button>
       </div>
     </div>
@@ -155,54 +180,59 @@
 
   <!-- Hidden Owner Login Modal -->
   <div id="login-modal" class="fixed inset-0 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-5 z-50" onclick="closeLoginModal()">
-    <div class="bg-ivoryBg dark:bg-emeraldCard gold-border rounded-3xl p-6 max-w-xs w-full shadow-2xl" onclick="event.stopPropagation()">
-      <h3 class="font-serif text-lg font-bold mb-1 text-center">Owner Login</h3>
+    <div class="bg-ivoryBg dark:bg-rubyCard gold-border rounded-3xl p-6 max-w-xs w-full shadow-2xl" onclick="event.stopPropagation()">
+      <h3 class="font-serif text-lg font-bold text-ruby dark:text-goldLight mb-1 text-center">Owner Login</h3>
       <p class="text-xs text-stone-500 dark:text-stone-400 mb-4 text-center">Lucky Swagat Admin Panel</p>
       <form onsubmit="submitOwnerLogin(event)" class="space-y-3">
         <div>
           <label class="text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">Email ID</label>
-          <input id="login-email" type="email" required placeholder="owner@email.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-emeraldDeep gold-border text-sm outline-none focus:border-gold" />
+          <input id="login-email" type="email" required placeholder="owner@email.com" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-rubyDark gold-border text-sm outline-none focus:border-ruby dark:focus:border-gold" />
         </div>
         <div>
           <label class="text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400">Password</label>
-          <input id="login-password" type="password" required placeholder="••••" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-emeraldDeep gold-border text-sm outline-none focus:border-gold" />
+          <input id="login-password" type="password" required placeholder="••••" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-rubyDark gold-border text-sm outline-none focus:border-ruby dark:focus:border-gold" />
         </div>
-        <p id="login-error" class="text-xs text-red-500 hidden text-center"></p>
+        <p id="login-error" class="text-xs text-red-600 dark:text-red-400 hidden text-center"></p>
         <div class="flex gap-2 pt-1">
-          <button id="login-submit-btn" type="submit" class="flex-1 gold-gradient text-emeraldDeep font-semibold py-2.5 rounded-xl text-xs">Unlock Panel</button>
+          <button id="login-submit-btn" type="submit" class="flex-1 ruby-gradient text-ivoryBg font-semibold py-2.5 rounded-xl text-xs">Unlock Panel</button>
           <button type="button" onclick="closeLoginModal()" class="px-4 py-2.5 rounded-xl gold-border text-xs font-medium">Cancel</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Owner Admin Dashboard Modal -->
+  <!-- Owner Admin Dashboard Modal (3 Tabs: Links, Profile, Address) -->
   <div id="admin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center z-50">
-    <div class="bg-ivoryBg dark:bg-emeraldDeep gold-border w-full max-w-md h-[90vh] sm:h-[85vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
-      <div class="px-5 py-4 bg-white/80 dark:bg-emeraldCard border-b border-amber-500/20 flex items-center justify-between">
+    <div class="bg-ivoryBg dark:bg-rubyDark gold-border w-full max-w-md h-[90vh] sm:h-[85vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-5 py-4 bg-ivoryCard dark:bg-rubyCard border-b border-gold/25 flex items-center justify-between">
         <div>
-          <h3 class="font-serif text-base font-bold">Owner Dashboard</h3>
+          <h3 class="font-serif text-base font-bold text-ruby dark:text-goldLight">Owner Dashboard</h3>
           <p class="text-[11px] text-stone-500 dark:text-stone-400">Changes sync directly to Google Sheet</p>
         </div>
         <button onclick="closeAdminModal()" class="p-2 rounded-full gold-border text-xs"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 p-3 bg-white/40 dark:bg-emeraldCard/50 border-b border-amber-500/20">
-        <button id="tab-links-btn" onclick="switchAdminTab('links')" class="py-2 rounded-xl text-xs font-semibold gold-gradient text-emeraldDeep">Links</button>
-        <button id="tab-profile-btn" onclick="switchAdminTab('profile')" class="py-2 rounded-xl text-xs font-semibold gold-border">Profile Details</button>
+      <div class="grid grid-cols-3 gap-2 p-3 bg-white/50 dark:bg-rubyCard/60 border-b border-gold/25">
+        <button id="tab-links-btn" onclick="switchAdminTab('links')" class="py-2 rounded-xl text-xs font-semibold ruby-gradient text-ivoryBg">Links</button>
+        <button id="tab-profile-btn" onclick="switchAdminTab('profile')" class="py-2 rounded-xl text-xs font-semibold gold-border">Profile</button>
+        <button id="tab-address-btn" onclick="switchAdminTab('address')" class="py-2 rounded-xl text-xs font-semibold gold-border">Address</button>
       </div>
 
       <div class="flex-1 overflow-y-auto p-4 space-y-4">
         <div id="admin-links-view" class="space-y-3"></div>
         <div id="admin-profile-view" class="space-y-3 hidden"></div>
+        <div id="admin-address-view" class="space-y-3 hidden"></div>
       </div>
 
-      <div class="p-4 bg-white/80 dark:bg-emeraldCard border-t border-amber-500/20 flex items-center gap-2">
+      <div class="p-4 bg-ivoryCard dark:bg-rubyCard border-t border-gold/25 flex items-center gap-2">
         <button id="add-link-btn" onclick="addNewLinkRow()" class="px-3.5 py-3 rounded-xl gold-border text-xs font-semibold flex items-center gap-1.5">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Link
         </button>
-        <button id="save-all-btn" onclick="saveAllChanges()" class="flex-1 gold-gradient text-emeraldDeep font-bold py-3 rounded-xl text-xs shadow">
-          Save & Publish Live
+        <button id="add-addr-btn" onclick="addNewAddressRow()" class="px-3.5 py-3 rounded-xl gold-border text-xs font-semibold hidden items-center gap-1.5">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Branch
+        </button>
+        <button id="save-all-btn" onclick="saveAllChanges()" class="flex-1 ruby-gradient text-ivoryBg font-bold py-3 rounded-xl text-xs shadow">
+          Save &amp; Publish Live
         </button>
       </div>
     </div>
@@ -210,12 +240,12 @@
 
   <!-- Interactive Circular Image Cropper Modal -->
   <div id="crop-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]">
-    <div class="bg-ivoryBg dark:bg-emeraldCard gold-border rounded-3xl p-5 max-w-xs w-full shadow-2xl text-center">
-      <h3 id="crop-title" class="font-serif text-base font-bold mb-0.5">Adjust Image</h3>
+    <div class="bg-ivoryBg dark:bg-rubyCard gold-border rounded-3xl p-5 max-w-xs w-full shadow-2xl text-center">
+      <h3 id="crop-title" class="font-serif text-base font-bold text-ruby dark:text-goldLight mb-0.5">Adjust Image</h3>
       <p class="text-[11px] text-stone-500 dark:text-stone-400 mb-4">Drag photo to reposition &amp; use slider to zoom</p>
 
       <div class="relative inline-block rounded-full p-1 gold-gradient shadow-lg mb-4">
-        <canvas id="crop-canvas" width="220" height="220" class="rounded-full bg-emeraldDeep block"></canvas>
+        <canvas id="crop-canvas" width="220" height="220" class="rounded-full bg-rubyDark block"></canvas>
       </div>
 
       <div class="space-y-3 mb-4 text-left">
@@ -224,16 +254,16 @@
             <span>Zoom</span>
             <span id="crop-zoom-val">100%</span>
           </div>
-          <input id="crop-zoom" type="range" min="1" max="3" step="0.02" value="1" oninput="onCropZoomChange(this.value)" class="w-full accent-amber-600" />
+          <input id="crop-zoom" type="range" min="1" max="3" step="0.02" value="1" oninput="onCropZoomChange(this.value)" class="w-full accent-ruby dark:accent-gold" />
         </div>
         <div class="flex justify-between items-center text-[11px]">
-          <button type="button" onclick="resetCropTransform()" class="underline text-amber-800 dark:text-gold">Reset Position</button>
+          <button type="button" onclick="resetCropTransform()" class="underline text-ruby dark:text-gold">Reset Position</button>
           <span class="text-stone-400">Auto-optimized for Sheet</span>
         </div>
       </div>
 
       <div class="flex gap-2">
-        <button type="button" onclick="applyCropImage()" class="flex-1 gold-gradient text-emeraldDeep font-bold py-2.5 rounded-xl text-xs">Apply Crop</button>
+        <button type="button" onclick="applyCropImage()" class="flex-1 ruby-gradient text-ivoryBg font-bold py-2.5 rounded-xl text-xs">Apply Crop</button>
         <button type="button" onclick="closeCropModal()" class="px-4 py-2.5 rounded-xl gold-border text-xs font-medium">Cancel</button>
       </div>
     </div>
@@ -249,13 +279,24 @@
     const LINKS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDMAWBqe3N2jk9LxCkcPPRycrTXSDvMh12X81NEc79TmYQCtEbPDmxUNxf2lh7DUUsAC5wAQJ3Tmyx/pub?gid=0&single=true&output=csv";
     const PROFILE_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRDMAWBqe3N2jk9LxCkcPPRycrTXSDvMh12X81NEc79TmYQCtEbPDmxUNxf2lh7DUUsAC5wAQJ3Tmyx/pub?gid=1&single=true&output=csv";
 
+    document.getElementById('year-now').textContent = new Date().getFullYear();
+
     let profileData = {};
     let allLinksData = [];
+    let allAddressesData = [];
     let ownerCreds = { email: '', password: '' };
 
     function safeIcons() {
       if (window.lucide) lucide.createIcons();
     }
+
+    function hideSplash() {
+      const splash = document.getElementById('splash-screen');
+      if (splash && !splash.classList.contains('fade-out')) {
+        setTimeout(() => splash.classList.add('fade-out'), 350);
+      }
+    }
+    setTimeout(hideSplash, 4000);
 
     function openImagePreview(src, caption) {
       if (!src) return;
@@ -325,16 +366,11 @@
           if (json.ok) {
             profileData = json.profile || {};
             allLinksData = json.links || [];
+            allAddressesData = json.addresses || [];
             renderProfile();
             renderLinks();
-            function hideSplash() {
-  const splash = document.getElementById('splash-screen');
-  if (splash && !splash.classList.contains('fade-out')) {
-    setTimeout(() => splash.classList.add('fade-out'), 350);
-  }
-}
-// Safety fallback: agar internet slow ho toh bhi 4 sec mein card dikha de
-setTimeout(hideSplash, 4000);
+            renderAddresses();
+            hideSplash();
             return;
           }
         } catch (err) {
@@ -360,8 +396,11 @@ setTimeout(hideSplash, 4000);
         }));
         renderProfile();
         renderLinks();
+        renderAddresses();
       } catch (err) {
         console.error('Data load error:', err);
+      } finally {
+        hideSplash();
       }
     }
 
@@ -380,9 +419,12 @@ setTimeout(hideSplash, 4000);
       document.getElementById('full-name').textContent = name;
       document.getElementById('designation').textContent = profileData['Designation'] || 'Owner / Founder';
       document.getElementById('company-name').textContent = company;
-      document.getElementById('showroom-address').textContent = profileData['Showroom Address'] || 'Gandhinagar, Gujarat';
-      document.getElementById('showroom-timings').textContent = profileData['Showroom Timings'] || '';
       document.getElementById('whatsapp-cta-label').textContent = waLabel;
+
+      const fallbackAddrEl = document.getElementById('showroom-address');
+      const fallbackTimeEl = document.getElementById('showroom-timings');
+      if (fallbackAddrEl && profileData['Showroom Address']) fallbackAddrEl.textContent = profileData['Showroom Address'];
+      if (fallbackTimeEl && profileData['Showroom Timings']) fallbackTimeEl.textContent = profileData['Showroom Timings'];
 
       const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
       document.getElementById('profile-fallback').textContent = initials;
@@ -404,9 +446,6 @@ setTimeout(hideSplash, 4000);
         logo.src = logoUrl;
         logo.classList.remove('hidden');
         document.getElementById('brand-monogram').classList.add('hidden');
-      } else {
-        logo.classList.add('hidden');
-        document.getElementById('brand-monogram').classList.remove('hidden');
       }
 
       const waNum = (profileData['WhatsApp Number'] || '').replace(/\D/g, '');
@@ -431,8 +470,8 @@ setTimeout(hideSplash, 4000);
         if ((item.section || '').toLowerCase().includes('quick')) {
           document.getElementById('quick-section').classList.remove('hidden');
           quickContainer.innerHTML += `
-            <a href="${escapeHtml(item.url)}" target="_blank" class="bg-white dark:bg-emeraldCard gold-border rounded-2xl p-4 flex flex-col items-start gap-2 hover:border-gold active:scale-[0.98] transition shadow-sm">
-              <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-emeraldDeep flex items-center justify-center text-amber-800 dark:text-gold">
+            <a href="${escapeHtml(item.url)}" target="_blank" class="bg-ivoryCard dark:bg-rubyCard gold-border rounded-2xl p-4 flex flex-col items-start gap-2 hover:border-ruby dark:hover:border-gold active:scale-[0.98] transition shadow-sm">
+              <div class="w-9 h-9 rounded-xl bg-ruby/10 dark:bg-rubyDark flex items-center justify-center text-ruby dark:text-gold">
                 ${iconHtml}
               </div>
               <div>
@@ -443,9 +482,9 @@ setTimeout(hideSplash, 4000);
         } else {
           document.getElementById('featured-section').classList.remove('hidden');
           featuredContainer.innerHTML += `
-            <a href="${escapeHtml(item.url)}" target="_blank" class="bg-white dark:bg-emeraldCard gold-border rounded-2xl p-4 flex items-center justify-between gap-3 hover:border-gold active:scale-[0.99] transition shadow-sm">
+            <a href="${escapeHtml(item.url)}" target="_blank" class="bg-ivoryCard dark:bg-rubyCard gold-border rounded-2xl p-4 flex items-center justify-between gap-3 hover:border-ruby dark:hover:border-gold active:scale-[0.99] transition shadow-sm">
               <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-emeraldDeep flex items-center justify-center text-amber-800 dark:text-gold shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-ruby/10 dark:bg-rubyDark flex items-center justify-center text-ruby dark:text-gold shrink-0">
                   ${iconHtml}
                 </div>
                 <div>
@@ -453,10 +492,41 @@ setTimeout(hideSplash, 4000);
                   ${item.subtitle ? `<div class="text-xs text-stone-500 dark:text-stone-400">${escapeHtml(item.subtitle)}</div>` : ''}
                 </div>
               </div>
-              <i data-lucide="chevron-right" class="w-4 h-4 text-stone-400 shrink-0"></i>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-gold shrink-0"></i>
             </a>`;
         }
       });
+      safeIcons();
+    }
+
+    function renderAddresses() {
+      const activeAddrs = (allAddressesData || [])
+        .filter(a => a.active && (a.line1 || a.line2 || a.cityState))
+        .sort((a, b) => (Number(a.order) || 999) - (Number(b.order) || 999));
+
+      if (!activeAddrs.length) return;
+
+      document.getElementById('address-list').innerHTML = activeAddrs.map(a => {
+        const cityPin = [a.cityState, a.pincode].filter(Boolean).join(' - ');
+        const fullAddr = [a.line1, a.line2, cityPin].filter(Boolean).join(', ');
+        const mapLink = a.mapsUrl || `https://maps.google.com/?q=${encodeURIComponent(fullAddr)}`;
+        return `
+          <div class="bg-ivoryCard dark:bg-rubyCard gold-border rounded-2xl p-4 space-y-3 shadow-sm">
+            <div class="flex items-start gap-3">
+              <div class="w-9 h-9 rounded-xl bg-ruby/10 dark:bg-rubyDark flex items-center justify-center text-ruby dark:text-gold shrink-0 mt-0.5">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </div>
+              <div class="text-left">
+                <div class="text-xs uppercase tracking-wider font-semibold text-ruby dark:text-gold">${escapeHtml(a.label || 'Showroom Address')}</div>
+                <p class="text-xs text-charcoal/85 dark:text-stone-200 mt-1 leading-relaxed">${escapeHtml(fullAddr)}</p>
+                ${a.timings ? `<p class="text-[11px] text-stone-500 dark:text-stone-400 mt-1">${escapeHtml(a.timings)}</p>` : ''}
+              </div>
+            </div>
+            <a href="${escapeHtml(mapLink)}" target="_blank" class="w-full py-2.5 px-3 rounded-xl gold-border text-xs font-semibold text-ruby dark:text-goldLight flex items-center justify-center gap-1.5 hover:border-ruby dark:hover:border-gold transition">
+              <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Get Directions
+            </a>
+          </div>`;
+      }).join('');
       safeIcons();
     }
 
@@ -514,6 +584,7 @@ setTimeout(hideSplash, 4000);
           ownerCreds = { email, password };
           profileData = json.profile || profileData;
           allLinksData = json.links || allLinksData;
+          allAddressesData = json.addresses || allAddressesData;
           closeLoginModal();
           openAdminModal();
         }
@@ -526,15 +597,16 @@ setTimeout(hideSplash, 4000);
       }
     }
 
-    // ====== OWNER ADMIN PANEL ======
-    let editableLinks = [];
-    let editableProfile = {};
+    // ====== OWNER ADMIN PANEL (3 TABS) ======
+    let editableLinks = [], editableProfile = {}, editableAddresses = [];
 
     function openAdminModal() {
       editableLinks = JSON.parse(JSON.stringify(allLinksData));
       editableProfile = JSON.parse(JSON.stringify(profileData));
+      editableAddresses = JSON.parse(JSON.stringify(allAddressesData));
       renderAdminLinks();
       renderAdminProfile();
+      renderAdminAddresses();
       switchAdminTab('links');
       document.getElementById('admin-modal').classList.remove('hidden');
       document.getElementById('admin-modal').classList.add('flex');
@@ -547,25 +619,20 @@ setTimeout(hideSplash, 4000);
     }
 
     function switchAdminTab(tab) {
-      const linksView = document.getElementById('admin-links-view');
-      const profView = document.getElementById('admin-profile-view');
-      const lBtn = document.getElementById('tab-links-btn');
-      const pBtn = document.getElementById('tab-profile-btn');
-      const addBtn = document.getElementById('add-link-btn');
+      const views = { links: 'admin-links-view', profile: 'admin-profile-view', address: 'admin-address-view' };
+      const btns = { links: 'tab-links-btn', profile: 'tab-profile-btn', address: 'tab-address-btn' };
 
-      if (tab === 'links') {
-        linksView.classList.remove('hidden');
-        profView.classList.add('hidden');
-        addBtn.classList.remove('hidden');
-        lBtn.className = 'py-2 rounded-xl text-xs font-semibold gold-gradient text-emeraldDeep';
-        pBtn.className = 'py-2 rounded-xl text-xs font-semibold gold-border';
-      } else {
-        linksView.classList.add('hidden');
-        profView.classList.remove('hidden');
-        addBtn.classList.add('hidden');
-        pBtn.className = 'py-2 rounded-xl text-xs font-semibold gold-gradient text-emeraldDeep';
-        lBtn.className = 'py-2 rounded-xl text-xs font-semibold gold-border';
-      }
+      Object.keys(views).forEach(k => {
+        document.getElementById(views[k]).classList.toggle('hidden', k !== tab);
+        document.getElementById(btns[k]).className = k === tab
+          ? 'py-2 rounded-xl text-xs font-semibold ruby-gradient text-ivoryBg'
+          : 'py-2 rounded-xl text-xs font-semibold gold-border';
+      });
+
+      document.getElementById('add-link-btn').classList.toggle('hidden', tab !== 'links');
+      document.getElementById('add-link-btn').classList.toggle('flex', tab === 'links');
+      document.getElementById('add-addr-btn').classList.toggle('hidden', tab !== 'address');
+      document.getElementById('add-addr-btn').classList.toggle('flex', tab === 'address');
     }
 
     const iconOptions = ['whatsapp', 'channel', 'instagram', 'map', 'star', 'gem', 'bag', 'phone', 'globe', 'link'];
@@ -573,25 +640,25 @@ setTimeout(hideSplash, 4000);
     function renderAdminLinks() {
       const wrap = document.getElementById('admin-links-view');
       wrap.innerHTML = editableLinks.map((item, idx) => `
-        <div class="bg-white dark:bg-emeraldCard gold-border rounded-2xl p-3.5 space-y-2.5">
+        <div class="bg-ivoryCard dark:bg-rubyCard gold-border rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
-              <input type="checkbox" ${item.active ? 'checked' : ''} onchange="editableLinks[${idx}].active = this.checked" class="w-4 h-4 accent-amber-600" />
+              <input type="checkbox" ${item.active ? 'checked' : ''} onchange="editableLinks[${idx}].active = this.checked" class="w-4 h-4 accent-ruby" />
               Active
             </label>
             <div class="flex items-center gap-2">
-              <input type="number" value="${item.order || idx + 1}" onchange="editableLinks[${idx}].order = Number(this.value)" title="Order" class="w-12 px-2 py-1 rounded-lg bg-ivoryBg dark:bg-emeraldDeep gold-border text-xs text-center" />
+              <input type="number" value="${item.order || idx + 1}" onchange="editableLinks[${idx}].order = Number(this.value)" title="Order" class="w-12 px-2 py-1 rounded-lg bg-ivoryBg dark:bg-rubyDark gold-border text-xs text-center" />
               <button onclick="deleteLinkRow(${idx})" class="text-red-500 p-1" title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
           </div>
-          <input type="text" value="${escapeHtml(item.title)}" oninput="editableLinks[${idx}].title = this.value" placeholder="Title (e.g. Instagram)" class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-emeraldDeep gold-border text-xs font-semibold" />
-          <input type="text" value="${escapeHtml(item.subtitle)}" oninput="editableLinks[${idx}].subtitle = this.value" placeholder="Subtitle (optional)" class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-emeraldDeep gold-border text-xs" />
-          <input type="url" value="${escapeHtml(item.url)}" oninput="editableLinks[${idx}].url = this.value" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-emeraldDeep gold-border text-xs" />
+          <input type="text" value="${escapeHtml(item.title)}" oninput="editableLinks[${idx}].title = this.value" placeholder="Title (e.g. Instagram)" class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs font-semibold" />
+          <input type="text" value="${escapeHtml(item.subtitle)}" oninput="editableLinks[${idx}].subtitle = this.value" placeholder="Subtitle (optional)" class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs" />
+          <input type="url" value="${escapeHtml(item.url)}" oninput="editableLinks[${idx}].url = this.value" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs" />
           <div class="grid grid-cols-2 gap-2">
-            <select onchange="editableLinks[${idx}].icon = this.value" class="px-2.5 py-2 rounded-xl bg-ivoryBg dark:bg-emeraldDeep gold-border text-xs">
+            <select onchange="editableLinks[${idx}].icon = this.value" class="px-2.5 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs">
               ${iconOptions.map(ic => `<option value="${ic}" ${item.icon === ic ? 'selected' : ''}>Icon: ${ic}</option>`).join('')}
             </select>
-            <select onchange="editableLinks[${idx}].section = this.value" class="px-2.5 py-2 rounded-xl bg-ivoryBg dark:bg-emeraldDeep gold-border text-xs">
+            <select onchange="editableLinks[${idx}].section = this.value" class="px-2.5 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs">
               <option value="Quick Action" ${(item.section || '').toLowerCase().includes('quick') ? 'selected' : ''}>Quick Action</option>
               <option value="Featured" ${!(item.section || '').toLowerCase().includes('quick') ? 'selected' : ''}>Featured</option>
             </select>
@@ -602,18 +669,53 @@ setTimeout(hideSplash, 4000);
     }
 
     function addNewLinkRow() {
-      editableLinks.push({
-        order: editableLinks.length + 1,
-        title: '', subtitle: '', url: 'https://', icon: 'link', section: 'Featured', active: true
-      });
+      editableLinks.push({ order: editableLinks.length + 1, title: '', subtitle: '', url: 'https://', icon: 'link', section: 'Featured', active: true });
       renderAdminLinks();
-      const body = document.getElementById('admin-links-view').parentElement;
-      body.scrollTop = body.scrollHeight;
     }
-
     function deleteLinkRow(idx) {
       editableLinks.splice(idx, 1);
       renderAdminLinks();
+    }
+
+    function renderAdminAddresses() {
+      const wrap = document.getElementById('admin-address-view');
+      if (!editableAddresses.length) {
+        wrap.innerHTML = `<p class="text-xs text-center text-stone-500 py-6">Koi address row nahi mila. "Add Branch" par click karein ya Apps Script update karein.</p>`;
+        return;
+      }
+      wrap.innerHTML = editableAddresses.map((a, idx) => `
+        <div class="bg-ivoryCard dark:bg-rubyCard gold-border rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="flex items-center gap-2 text-xs font-semibold cursor-pointer">
+              <input type="checkbox" ${a.active ? 'checked' : ''} onchange="editableAddresses[${idx}].active = this.checked" class="w-4 h-4 accent-ruby" />
+              Active
+            </label>
+            <button onclick="deleteAddressRow(${idx})" class="text-red-500 p-1" title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+          <input type="text" value="${escapeHtml(a.label)}" oninput="editableAddresses[${idx}].label = this.value" placeholder="Label (e.g. Main Showroom)" class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs font-semibold" />
+          <input type="text" value="${escapeHtml(a.line1)}" oninput="editableAddresses[${idx}].line1 = this.value" placeholder="Address Line 1 (Company / Showroom Name)" class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs" />
+          <input type="text" value="${escapeHtml(a.line2)}" oninput="editableAddresses[${idx}].line2 = this.value" placeholder="Address Line 2 (Shop No, Complex, Road)" class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs" />
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${escapeHtml(a.cityState)}" oninput="editableAddresses[${idx}].cityState = this.value" placeholder="City, State" class="px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs" />
+            <input type="text" value="${escapeHtml(a.pincode)}" oninput="editableAddresses[${idx}].pincode = this.value" placeholder="Pincode" class="px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs" />
+          </div>
+          <input type="url" value="${escapeHtml(a.mapsUrl)}" oninput="editableAddresses[${idx}].mapsUrl = this.value" placeholder="Google Maps URL" class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs" />
+          <input type="text" value="${escapeHtml(a.timings)}" oninput="editableAddresses[${idx}].timings = this.value" placeholder="Timings (e.g. 10:00 AM - 7:30 PM)" class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-xs" />
+        </div>
+      `).join('');
+      safeIcons();
+    }
+
+    function addNewAddressRow() {
+      editableAddresses.push({
+        order: editableAddresses.length + 1, label: 'Branch Showroom', line1: 'Lucky Swagat Gems & Jewellery LLP',
+        line2: '', cityState: 'Gandhinagar, Gujarat', pincode: '', mapsUrl: '', timings: '10:00 AM - 7:30 PM', active: true
+      });
+      renderAdminAddresses();
+    }
+    function deleteAddressRow(idx) {
+      editableAddresses.splice(idx, 1);
+      renderAdminAddresses();
     }
 
     function buildImageUploaderCard(fieldKey, label) {
@@ -621,24 +723,24 @@ setTimeout(hideSplash, 4000);
       const hasImg = isValidImg(val);
       const isDataUrl = val.startsWith('data:image');
       return `
-        <div class="bg-white dark:bg-emeraldCard gold-border rounded-2xl p-3.5 space-y-2.5">
+        <div class="bg-ivoryCard dark:bg-rubyCard gold-border rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               ${hasImg
                 ? `<img src="${escapeHtml(val)}" class="w-12 h-12 rounded-full object-cover gold-border shrink-0" />`
-                : `<div class="w-12 h-12 rounded-full bg-ivoryBg dark:bg-emeraldDeep gold-border flex items-center justify-center text-amber-800 dark:text-gold shrink-0"><i data-lucide="image" class="w-5 h-5"></i></div>`
+                : `<div class="w-12 h-12 rounded-full bg-ivoryBg dark:bg-rubyDark gold-border flex items-center justify-center text-ruby dark:text-gold shrink-0"><i data-lucide="image" class="w-5 h-5"></i></div>`
               }
               <div class="min-w-0">
                 <div class="text-xs font-semibold">${label}</div>
-                <div class="text-[11px] text-stone-500 dark:text-stone-400 truncate">${hasImg ? 'Custom image set' : 'Using default initials'}</div>
+                <div class="text-[11px] text-stone-500 dark:text-stone-400 truncate">${hasImg ? 'Custom image set' : 'Using default'}</div>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="triggerImageUpload('${fieldKey}')" class="gold-gradient text-emeraldDeep font-semibold px-3 py-2 rounded-xl text-[11px]">Upload &amp; Crop</button>
+              <button type="button" onclick="triggerImageUpload('${fieldKey}')" class="ruby-gradient text-ivoryBg font-semibold px-3 py-2 rounded-xl text-[11px]">Upload &amp; Crop</button>
               ${hasImg ? `<button type="button" onclick="removeProfileImage('${fieldKey}')" class="p-2 rounded-xl gold-border text-red-500" title="Remove"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
             </div>
           </div>
-          <input type="url" value="${isDataUrl ? '' : escapeHtml(val)}" oninput="editableProfile['${fieldKey}'] = this.value" placeholder="Or paste direct image URL from website..." class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-emeraldDeep gold-border text-[11px]" />
+          <input type="url" value="${isDataUrl ? '' : escapeHtml(val)}" oninput="editableProfile['${fieldKey}'] = this.value" placeholder="Or paste direct image URL..." class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-rubyDark gold-border text-[11px]" />
         </div>
       `;
     }
@@ -646,7 +748,6 @@ setTimeout(hideSplash, 4000);
     function renderAdminProfile() {
       const wrap = document.getElementById('admin-profile-view');
       const imageFields = ['Profile Photo URL', 'Brand Logo URL'];
-
       let html = buildImageUploaderCard('Profile Photo URL', 'Profile Photo');
       html += buildImageUploaderCard('Brand Logo URL', 'Brand Logo');
 
@@ -654,7 +755,7 @@ setTimeout(hideSplash, 4000);
       html += keys.map(key => `
         <div>
           <label class="text-[11px] uppercase tracking-wider text-stone-500 dark:text-stone-400 font-semibold">${escapeHtml(key)}</label>
-          <input type="text" value="${escapeHtml(editableProfile[key])}" oninput="editableProfile['${key.replace(/'/g, "\\'")}'] = this.value" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-white dark:bg-emeraldCard gold-border text-xs" />
+          <input type="text" value="${escapeHtml(editableProfile[key])}" oninput="editableProfile['${key.replace(/'/g, "\\'")}'] = this.value" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-ivoryCard dark:bg-rubyCard gold-border text-xs" />
         </div>
       `).join('');
 
@@ -668,8 +769,7 @@ setTimeout(hideSplash, 4000);
     }
 
     // ====== INTERACTIVE CIRCULAR IMAGE CROPPER ======
-    let cropTargetField = '';
-    let cropImg = null;
+    let cropTargetField = '', cropImg = null;
     let cropZoom = 1, cropOffsetX = 0, cropOffsetY = 0;
     let isDraggingCrop = false, dragStartX = 0, dragStartY = 0;
     const PREVIEW_SIZE = 220;
@@ -700,26 +800,22 @@ setTimeout(hideSplash, 4000);
     }
 
     function resetCropTransform() {
-      cropZoom = 1;
-      cropOffsetX = 0;
-      cropOffsetY = 0;
+      cropZoom = 1; cropOffsetX = 0; cropOffsetY = 0;
       document.getElementById('crop-zoom').value = '1';
       document.getElementById('crop-zoom-val').textContent = '100%';
       drawCropPreview();
     }
-
     function onCropZoomChange(val) {
       cropZoom = parseFloat(val) || 1;
       document.getElementById('crop-zoom-val').textContent = `${Math.round(cropZoom * 100)}%`;
       drawCropPreview();
     }
-
     function drawCropPreview() {
       if (!cropImg) return;
       const canvas = document.getElementById('crop-canvas');
       const ctx = canvas.getContext('2d');
       ctx.clearRect(0, 0, PREVIEW_SIZE, PREVIEW_SIZE);
-      ctx.fillStyle = '#0D2E25';
+      ctx.fillStyle = '#FAF6F0';
       ctx.fillRect(0, 0, PREVIEW_SIZE, PREVIEW_SIZE);
 
       const baseScale = Math.max(PREVIEW_SIZE / cropImg.naturalWidth, PREVIEW_SIZE / cropImg.naturalHeight);
@@ -734,22 +830,18 @@ setTimeout(hideSplash, 4000);
       if (e.touches && e.touches.length) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
       return { x: e.clientX, y: e.clientY };
     }
-
     const cropCanvas = document.getElementById('crop-canvas');
     function startCropDrag(e) {
       if (!cropImg) return;
-      e.preventDefault();
-      isDraggingCrop = true;
+      e.preventDefault(); isDraggingCrop = true;
       const p = getPointerPos(e);
-      dragStartX = p.x - cropOffsetX;
-      dragStartY = p.y - cropOffsetY;
+      dragStartX = p.x - cropOffsetX; dragStartY = p.y - cropOffsetY;
     }
     function moveCropDrag(e) {
       if (!isDraggingCrop) return;
       e.preventDefault();
       const p = getPointerPos(e);
-      cropOffsetX = p.x - dragStartX;
-      cropOffsetY = p.y - dragStartY;
+      cropOffsetX = p.x - dragStartX; cropOffsetY = p.y - dragStartY;
       drawCropPreview();
     }
     function endCropDrag() { isDraggingCrop = false; }
@@ -766,10 +858,9 @@ setTimeout(hideSplash, 4000);
       const isLogo = cropTargetField === 'Brand Logo URL';
       const outSize = isLogo ? 180 : 380;
       const out = document.createElement('canvas');
-      out.width = outSize;
-      out.height = outSize;
+      out.width = outSize; out.height = outSize;
       const ctx = out.getContext('2d');
-      ctx.fillStyle = '#0D2E25';
+      ctx.fillStyle = '#FAF6F0';
       ctx.fillRect(0, 0, outSize, outSize);
 
       const baseScale = Math.max(PREVIEW_SIZE / cropImg.naturalWidth, PREVIEW_SIZE / cropImg.naturalHeight);
@@ -778,7 +869,6 @@ setTimeout(hideSplash, 4000);
       const dx = (PREVIEW_SIZE - drawW) / 2 + cropOffsetX;
       const dy = (PREVIEW_SIZE - drawH) / 2 + cropOffsetY;
       const ratio = outSize / PREVIEW_SIZE;
-
       ctx.drawImage(cropImg, dx * ratio, dy * ratio, drawW * ratio, drawH * ratio);
 
       let dataUrl = out.toDataURL('image/jpeg', 0.85);
@@ -789,7 +879,6 @@ setTimeout(hideSplash, 4000);
       closeCropModal();
       renderAdminProfile();
     }
-
     function closeCropModal() {
       document.getElementById('crop-modal').classList.add('hidden');
       document.getElementById('crop-modal').classList.remove('flex');
@@ -809,7 +898,8 @@ setTimeout(hideSplash, 4000);
             email: ownerCreds.email,
             password: ownerCreds.password,
             profile: editableProfile,
-            links: editableLinks
+            links: editableLinks,
+            addresses: editableAddresses
           })
         });
         const json = await res.json();
@@ -818,8 +908,10 @@ setTimeout(hideSplash, 4000);
         } else {
           profileData = json.profile || editableProfile;
           allLinksData = json.links || editableLinks;
+          allAddressesData = json.addresses || editableAddresses;
           renderProfile();
           renderLinks();
+          renderAddresses();
           closeAdminModal();
         }
       } catch (err) {
@@ -837,7 +929,10 @@ setTimeout(hideSplash, 4000);
       const title = profileData['Designation'] || 'Owner';
       const phone = profileData['Phone Number'] || '';
       const email = profileData['Email'] || '';
-      const address = profileData['Showroom Address'] || '';
+      const activeAddr = (allAddressesData || []).find(a => a.active);
+      const address = activeAddr
+        ? [activeAddr.line1, activeAddr.line2, [activeAddr.cityState, activeAddr.pincode].filter(Boolean).join(' - ')].filter(Boolean).join(', ')
+        : (profileData['Showroom Address'] || 'Shop No- C/02, The Landmark, Kudasan, Gandhinagar - 382421');
 
       const vcf = [
         'BEGIN:VCARD',
@@ -878,9 +973,8 @@ setTimeout(hideSplash, 4000);
       }
     }
     function closeQRModal() {
-      const modal = document.getElementById('qr-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('qr-modal').classList.add('hidden');
+      document.getElementById('qr-modal').classList.remove('flex');
     }
     function copyCardLink() {
       navigator.clipboard.writeText(window.location.href);
