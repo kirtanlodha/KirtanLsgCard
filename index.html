@@ -42,8 +42,8 @@
     <!-- Top Bar: Brand Logo (Hidden 5-Tap Owner Trigger) + Theme Toggle -->
     <header class="flex items-center justify-between gap-2 mb-6">
       <div id="secret-owner-trigger" onclick="handleSecretTap()" class="flex items-center gap-2.5 select-none cursor-pointer min-w-0">
-        <img id="brand-logo" src="" alt="Logo" class="h-9 w-9 rounded-full object-cover gold-border hidden shrink-0" />
-        <div id="brand-monogram" class="h-9 w-9 rounded-full gold-gradient text-emeraldDeep font-serif font-bold flex items-center justify-center text-sm shadow shrink-0">LS</div>
+        <img id="brand-logo" src="" alt="Logo" class="h-11 w-11 rounded-full object-cover gold-border hidden shrink-0 bg-white/10" />
+        <div id="brand-monogram" class="h-11 w-11 rounded-full gold-gradient text-emeraldDeep font-serif font-bold flex items-center justify-center text-sm shadow shrink-0">LS</div>
         <span id="brand-short" class="font-serif text-xs sm:text-sm tracking-wide uppercase text-amber-800 dark:text-goldLight font-semibold leading-tight">Lucky Swagat Gems & Jewellery</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
@@ -56,12 +56,12 @@
       </div>
     </header>
 
-    <!-- Hero Profile Card -->
+    <!-- Hero Profile Card (Bigger Image + Click to Open Lightbox) -->
     <section class="text-center mb-6">
-      <div class="relative inline-block mb-3">
-        <div class="p-1 rounded-full gold-gradient shadow-lg">
-          <img id="profile-photo" src="" alt="Profile" class="w-24 h-24 rounded-full object-cover bg-emeraldCard hidden" />
-          <div id="profile-fallback" class="w-24 h-24 rounded-full bg-emeraldCard text-gold font-serif text-3xl font-bold flex items-center justify-center">KL</div>
+      <div class="relative inline-block mb-3.5">
+        <div class="p-1.5 rounded-full gold-gradient shadow-xl">
+          <img id="profile-photo" src="" alt="Profile" onclick="openImagePreview(this.src, document.getElementById('full-name').textContent)" class="w-36 h-36 rounded-full object-cover bg-emeraldCard hidden cursor-pointer hover:opacity-95 transition" />
+          <div id="profile-fallback" class="w-36 h-36 rounded-full bg-emeraldCard text-gold font-serif text-4xl font-bold flex items-center justify-center">KL</div>
         </div>
       </div>
       <h1 id="full-name" class="font-serif text-2xl font-bold tracking-tight">Loading...</h1>
@@ -69,7 +69,7 @@
       <p id="company-name" class="text-sm text-stone-600 dark:text-stone-300 mt-0.5"></p>
     </section>
 
-    <!-- Primary CTAs (Stacked for clean executive look) -->
+    <!-- Primary CTAs -->
     <section class="space-y-3 mb-7">
       <button onclick="downloadVCF()" class="w-full gold-gradient text-emeraldDeep font-semibold py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 active:scale-[0.98] transition text-sm">
         <i data-lucide="user-plus" class="w-4 h-4"></i>
@@ -99,6 +99,19 @@
       <p id="showroom-timings" class="text-stone-500 dark:text-stone-400"></p>
     </footer>
   </main>
+
+  <!-- Full-Screen Image Preview (Lightbox) -->
+  <div id="image-preview-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden items-center justify-center p-5 z-50" onclick="closeImagePreview()">
+    <div class="relative max-w-sm w-full text-center" onclick="event.stopPropagation()">
+      <button onclick="closeImagePreview()" aria-label="Close Preview" class="absolute -top-11 right-0 p-2 rounded-full bg-white/15 text-white hover:bg-white/25 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div class="p-1.5 rounded-3xl gold-gradient inline-block shadow-2xl">
+        <img id="preview-img-el" src="" alt="Preview" class="w-72 h-72 sm:w-80 sm:h-80 rounded-[20px] object-cover bg-emeraldCard block" />
+      </div>
+      <p id="preview-caption" class="text-white/90 font-serif text-base mt-3 tracking-wide"></p>
+    </div>
+  </div>
 
   <!-- QR Share Modal -->
   <div id="qr-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-5 z-50" onclick="closeQRModal()">
@@ -139,7 +152,6 @@
   <!-- Owner Admin Dashboard Modal -->
   <div id="admin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center z-50">
     <div class="bg-ivoryBg dark:bg-emeraldDeep gold-border w-full max-w-md h-[90vh] sm:h-[85vh] rounded-t-3xl sm:rounded-3xl flex flex-col overflow-hidden shadow-2xl">
-      <!-- Admin Header -->
       <div class="px-5 py-4 bg-white/80 dark:bg-emeraldCard border-b border-amber-500/20 flex items-center justify-between">
         <div>
           <h3 class="font-serif text-base font-bold">Owner Dashboard</h3>
@@ -148,19 +160,16 @@
         <button onclick="closeAdminModal()" class="p-2 rounded-full gold-border text-xs"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
 
-      <!-- Admin Tabs -->
       <div class="grid grid-cols-2 gap-2 p-3 bg-white/40 dark:bg-emeraldCard/50 border-b border-amber-500/20">
         <button id="tab-links-btn" onclick="switchAdminTab('links')" class="py-2 rounded-xl text-xs font-semibold gold-gradient text-emeraldDeep">Links</button>
         <button id="tab-profile-btn" onclick="switchAdminTab('profile')" class="py-2 rounded-xl text-xs font-semibold gold-border">Profile Details</button>
       </div>
 
-      <!-- Admin Scroll Body -->
       <div class="flex-1 overflow-y-auto p-4 space-y-4">
         <div id="admin-links-view" class="space-y-3"></div>
         <div id="admin-profile-view" class="space-y-3 hidden"></div>
       </div>
 
-      <!-- Admin Footer -->
       <div class="p-4 bg-white/80 dark:bg-emeraldCard border-t border-amber-500/20 flex items-center gap-2">
         <button id="add-link-btn" onclick="addNewLinkRow()" class="px-3.5 py-3 rounded-xl gold-border text-xs font-semibold flex items-center gap-1.5">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Link
@@ -219,6 +228,19 @@
 
     function safeIcons() {
       if (window.lucide) lucide.createIcons();
+    }
+
+    function openImagePreview(src, caption) {
+      if (!src) return;
+      document.getElementById('preview-img-el').src = src;
+      document.getElementById('preview-caption').textContent = caption || '';
+      document.getElementById('image-preview-modal').classList.remove('hidden');
+      document.getElementById('image-preview-modal').classList.add('flex');
+      safeIcons();
+    }
+    function closeImagePreview() {
+      document.getElementById('image-preview-modal').classList.add('hidden');
+      document.getElementById('image-preview-modal').classList.remove('flex');
     }
 
     function getIconHTML(iconKey) {
@@ -562,8 +584,9 @@
     function buildImageUploaderCard(fieldKey, label) {
       const val = editableProfile[fieldKey] || '';
       const hasImg = isValidImg(val);
+      const isDataUrl = val.startsWith('data:image');
       return `
-        <div class="bg-white dark:bg-emeraldCard gold-border rounded-2xl p-3.5">
+        <div class="bg-white dark:bg-emeraldCard gold-border rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               ${hasImg
@@ -580,6 +603,7 @@
               ${hasImg ? `<button type="button" onclick="removeProfileImage('${fieldKey}')" class="p-2 rounded-xl gold-border text-red-500" title="Remove"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
             </div>
           </div>
+          <input type="url" value="${isDataUrl ? '' : escapeHtml(val)}" oninput="editableProfile['${fieldKey}'] = this.value" placeholder="Or paste direct image URL from website..." class="w-full px-3 py-2 rounded-xl bg-ivoryBg dark:bg-emeraldDeep gold-border text-[11px]" />
         </div>
       `;
     }
@@ -705,7 +729,7 @@
     function applyCropImage() {
       if (!cropImg) return;
       const isLogo = cropTargetField === 'Brand Logo URL';
-      const outSize = isLogo ? 160 : 280;
+      const outSize = isLogo ? 180 : 380;
       const out = document.createElement('canvas');
       out.width = outSize;
       out.height = outSize;
@@ -722,9 +746,8 @@
 
       ctx.drawImage(cropImg, dx * ratio, dy * ratio, drawW * ratio, drawH * ratio);
 
-      // Keep safely under Google Sheets 50,000 char cell limit
-      let dataUrl = out.toDataURL('image/jpeg', 0.82);
-      if (dataUrl.length > 42000) dataUrl = out.toDataURL('image/jpeg', 0.65);
+      let dataUrl = out.toDataURL('image/jpeg', 0.85);
+      if (dataUrl.length > 42000) dataUrl = out.toDataURL('image/jpeg', 0.68);
       if (dataUrl.length > 42000) dataUrl = out.toDataURL('image/jpeg', 0.50);
 
       editableProfile[cropTargetField] = dataUrl;
